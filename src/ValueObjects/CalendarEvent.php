@@ -359,8 +359,14 @@ class CalendarEvent
 
     public function fromCalendarObject(array $data, int $timezoneOffset, bool $useFilamentTimezone): static
     {
+        $title = $data['title'];
+        // Handle HtmlString
+        if (is_array($title)) {
+            $title = $title["html"];
+        }
+
         $this
-            ->title($data['title'])
+            ->title($title)
             ->start(utc_to_user_local_time($data['start'], $timezoneOffset, $useFilamentTimezone))
             ->end(utc_to_user_local_time($data['end'], $timezoneOffset, $useFilamentTimezone))
             ->allDay($data['allDay'])
